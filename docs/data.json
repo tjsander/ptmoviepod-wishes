@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-24",
+ "checked": "2026-11-30",
  "rows": [
   {
    "repeat": false,
@@ -9352,6 +9352,80 @@
    ],
    "released": "2024-11-19",
    "notes": ""
+  },
+  {
+   "repeat": true,
+   "ep": "S3E11",
+   "epn": 95,
+   "epTitle": "TEQUILA SUNRISE",
+   "date": "2026-11-30",
+   "vid": "d44syGKnlZ8",
+   "t": 2634,
+   "who": "Sam",
+   "guest": false,
+   "confirmed": false,
+   "movie": "Executive Decision (1996)",
+   "segs": [
+    [
+     "Executive Decision (1996)",
+     0
+    ]
+   ],
+   "films": [
+    {
+     "title": "Executive Decision",
+     "year": "1996",
+     "kind": "movie",
+     "id": 2320,
+     "poster": "/hLjXkFr9fHlWzRVwu1T31QSVHRq.jpg"
+    }
+   ],
+   "fmt": "4K from Arrow Video",
+   "status": "no",
+   "detail": "",
+   "pub": null,
+   "label": "none",
+   "labelText": "",
+   "urls": [],
+   "released": null,
+   "notes": "Sam indicated having talked about this film on the podcast before.",
+   "first": {
+    "who": "Sam",
+    "ep": "S2E10",
+    "date": "2024-12-14",
+    "vid": "kFHoM5_uAXo",
+    "t": 2735,
+    "fmt": "4K from Arrow Video"
+   }
+  },
+  {
+   "repeat": false,
+   "ep": "S3E11",
+   "epn": 95,
+   "epTitle": "TEQUILA SUNRISE",
+   "date": "2026-11-30",
+   "vid": "d44syGKnlZ8",
+   "t": 2634,
+   "who": "Kurt",
+   "guest": false,
+   "confirmed": false,
+   "movie": "Columbia Classics Collection, Volume 6",
+   "segs": [
+    [
+     "Columbia Classics Collection, Volume 6",
+     null
+    ]
+   ],
+   "films": [],
+   "fmt": "4K box set from Sony",
+   "status": "no",
+   "detail": "",
+   "pub": null,
+   "label": "none",
+   "labelText": "",
+   "urls": [],
+   "released": null,
+   "notes": "The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode."
   }
  ]
 }

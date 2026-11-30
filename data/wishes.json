@@ -2518,5 +2518,29 @@
   "repeat": false,
   "notes": [],
   "confirmed": false
+ },
+ {
+  "ep": 95,
+  "movie": "Executive Decision (1996)",
+  "fmt": "4K from Arrow Video",
+  "who": "Sam",
+  "guest": false,
+  "repeat": true,
+  "notes": [
+   "Sam indicated having talked about this film on the podcast before."
+  ],
+  "confirmed": false
+ },
+ {
+  "ep": 95,
+  "movie": "Columbia Classics Collection, Volume 6",
+  "fmt": "4K box set from Sony",
+  "who": "Kurt",
+  "guest": false,
+  "repeat": false,
+  "notes": [
+   "The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode."
+  ],
+  "confirmed": false
  }
 ]
