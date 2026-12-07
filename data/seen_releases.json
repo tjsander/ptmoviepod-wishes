@@ -674,6 +674,13 @@
    "seen": "2026-10-17",
    "pub": "20th Century Fox",
    "iso": "2018-08-07"
+  },
+  "https://www.blu-ray.com/movies/Predator-Blu-ray/99511/": {
+   "name": "Predator (1987)",
+   "uhd": false,
+   "seen": "2026-12-07",
+   "pub": "20th Century Fox",
+   "iso": "2014-04-22"
   }
  },
  "Fracture (2007)": {
@@ -1312,6 +1319,13 @@
    "seen": "2026-11-08",
    "pub": "Sony Music",
    "iso": "2027-01-22"
+  },
+  "https://www.blu-ray.com/movies/Pink-Floyd-The-Early-Years-1970-Devi-ation-Blu-ray/321804/": {
+   "name": "Pink Floyd: The Early Years - 1970 Devi/…",
+   "uhd": false,
+   "seen": "2026-12-07",
+   "pub": "Pink Floyd Records",
+   "iso": "2017-03-24"
   }
  },
  "Godzilla Heisei-era films (box set)": {},
@@ -1574,6 +1588,13 @@
    "name": "Manhunter 4K (1986)",
    "uhd": true,
    "seen": "2026-10-13"
+  },
+  "https://www.blu-ray.com/movies/Manhunter-4K-Standard-Edition--Blu-ray/309338/": {
+   "name": "Manhunter 4K Standard Edition | (1986)",
+   "uhd": true,
+   "seen": "2026-12-07",
+   "pub": "Vinegar Syndrome",
+   "iso": "2026-11-27"
   }
  },
  "Dog Day Afternoon (1975)": {
@@ -2868,6 +2889,13 @@
    "name": "The Thomas Crown Affair (1999)",
    "uhd": false,
    "seen": "2026-10-13"
+  },
+  "https://www.blu-ray.com/movies/The-Thomas-Crown-Affair-4K-Blu-ray/426133/": {
+   "name": "The Thomas Crown Affair 4K (1999)",
+   "uhd": true,
+   "seen": "2026-12-07",
+   "pub": "Alliance Entertainment",
+   "iso": "2027-02-16"
   }
  },
  "Birdman (2014)": {

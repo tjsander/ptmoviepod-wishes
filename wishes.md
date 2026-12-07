@@ -2,7 +2,7 @@
 
 ## Physical Therapy: A Movie Podcast — physical media wishes
 
-Release status checked 30 Nov 2026.
+Release status checked 7 Dec 2026.
 
 ## Leader board
 
@@ -10,20 +10,20 @@ Release status checked 30 Nov 2026.
 |---|---|---|---|---|---|
 | Wishes made | 98 | 93 | 18 | 11 | 16 |
 | Repeat wishes 🔔 (shame, not counted) | 🙈 3 | 🤡 8 | 🙈 1 | 😇 0 | 😇 0 |
-| Came true (wished format released in the US) | 20 (20%) | 16 (17%) | 1 (6%) | 0 (0%) | 4 (25%) |
+| Came true (wished format released in the US) | 21 (21%) | 16 (17%) | 1 (6%) | 0 (0%) | 4 (25%) |
 | Announced with a release date | 4 | 1 | 0 | 0 | 0 |
 | Listed with no date yet | 3 | 7 | 0 | 1 | 0 |
 | Partly came true | 1 | 2 | 0 | 0 | 0 |
 | Will come true (announced + listed + half for partly) | 7.5 | 9 | 0 | 1 | 0 |
 | Fastest wish granted | Them!, 54 days | Invaders from Mars, -1003 days | The Crying Game, 816 days | — | Teenage Mutant Ninja Turtles II: The Secret of the Ooze, 152 days |
 | Longest wait for a granted wish | Mars Attacks!, 802 days | Day of the Dead, 824 days | The Crying Game, 816 days | — | Visitor Q, 554 days |
-| Average wait for a granted wish | 342 days | 186 days | 816 days | — | 374 days |
-| Granted (came true + will come true) | 🥇 27.5 (28%) | 🥈 25 (27%) | 1 (6%) | 1 (9%) | 🥉 4 (25%) |
+| Average wait for a granted wish | 350 days | 186 days | 816 days | — | 374 days |
+| Granted (came true + will come true) | 🥇 28.5 (29%) | 🥈 25 (27%) | 1 (6%) | 1 (9%) | 🥉 4 (25%) |
 
 - **Kimberly:** no wish granted yet. The closest is Spartacus, which Blu-ray.com lists from Criterion with no date.
 - **Guests:** 6 guests made 16 wishes between them. Drew Hanks made the most (6) and has had 3 granted: Night of the Juggler and Visitor Q and Teenage Mutant Ninja Turtles II: The Secret of the Ooze.
 - **Most-wished film:** Django Unchained, wished three times by Sam and still not on 4K.
-- **Everyone:** 41 of 236 wishes have come true, counting guests.
+- **Everyone:** 42 of 236 wishes have come true, counting guests.
 - **Repeat wishes:** wishing for something already wished for on the show earns a Repeat 🔔 tag and no credit in these numbers. 12 so far.
 - **Counting:** repeat wishes are left out of every number above. Waits run from the episode date to the US release date.
 - **Unconfirmed:** 6 recent wishes were transcribed automatically and are waiting for a human check of who made them.
@@ -157,7 +157,7 @@ Release status checked 30 Nov 2026.
 | Miami Vice (2006) | 4K from Arrow | Announced (4K due Dec 2026) | No (Shout Factory, not Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Kurt |  |
 | Fantastic Planet (1973) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Kurt |  |
 | Steel Dawn (1987) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Sam |  |
-| Manhunter (1986) | 4K | No | — | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Kurt |  |
+| Manhunter (1986) | 4K | Yes (4K, Nov 2026) | n/a (Vinegar Syndrome) | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Kurt |  |
 | Dog Day Afternoon (1975) | 4K from a boutique label | No | — | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Sam |  |
 | Knowing (2009) | 4K Arrow Video big box | No (Lionsgate 4K (2018) only) | — | S2E30 | DARK CITY (1998) | 2025-07-07 | Sam |  |
 | F1 (2025) | 4K | Yes (4K, Oct 2025) | n/a (Warner Bros.) | S2E30 | DARK CITY (1998) | 2025-07-07 | Kurt |  |
@@ -276,7 +276,7 @@ Shame! Each of these had already been wished for on the show.
 | Day of the Dead (1985) | Sam | S2E04 | 2024-10-26 | Arrow Video big box (4K) | Sam, S1E02 (2024-03-14) | Not stated | Yes (4K Collector's Edition, Jun 2026) |
 | Spellbound (1945) | Bobby | S2E16 | 2025-02-10 | Criterion re-release on Blu-ray | Bobby, S1E14 (2024-05-31) | Criterion re-release | No |
 | Django Unchained (2012) | Sam | S2E18 | 2025-02-24 | 4K from Arrow Video | Sam, S1E06 (2024-04-05) | 4K | No |
-| Manhunter (1986) | Sam | S2E41 | 2025-10-19 | 4K | Kurt, S2E29 (2025-06-30) | 4K | No |
+| Manhunter (1986) | Sam | S2E41 | 2025-10-19 | 4K | Kurt, S2E29 (2025-06-30) | 4K | Yes (4K, Nov 2026) |
 | Django Unchained (2012) | Sam | S2E50 | 2026-01-16 | 4K | Sam, S1E06 (2024-04-05) | 4K | No |
 | Volcano (1997) | Sam | S2E55 | 2026-02-24 | 4K from Kino Lorber | Kurt, S1E21 (2024-07-19) | 4K | No |
 | The River Wild (1994) | Kurt | S2E56 | 2026-03-11 | 4K from Kino Lorber | Kurt, S1E20 (2024-07-13) | 4K, probably Kino | Announced (4K due Dec 2026) |

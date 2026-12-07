@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "rows": [
   {
    "repeat": false,
@@ -4983,13 +4983,15 @@
     }
    ],
    "fmt": "4K",
-   "status": "no",
-   "detail": "",
-   "pub": null,
-   "label": "none",
-   "labelText": "",
-   "urls": [],
-   "released": null,
+   "status": "yes",
+   "detail": "4K, Nov 2026",
+   "pub": "Vinegar Syndrome",
+   "label": "n/a",
+   "labelText": "n/a (Vinegar Syndrome)",
+   "urls": [
+    "https://www.blu-ray.com/movies/Manhunter-4K-Standard-Edition--Blu-ray/309338/"
+   ],
+   "released": "2026-11-27",
    "notes": ""
   },
   {
@@ -6027,13 +6029,15 @@
     }
    ],
    "fmt": "4K",
-   "status": "no",
-   "detail": "",
-   "pub": null,
-   "label": "none",
-   "labelText": "",
-   "urls": [],
-   "released": null,
+   "status": "yes",
+   "detail": "4K, Nov 2026",
+   "pub": "Vinegar Syndrome",
+   "label": "n/a",
+   "labelText": "n/a (Vinegar Syndrome)",
+   "urls": [
+    "https://www.blu-ray.com/movies/Manhunter-4K-Standard-Edition--Blu-ray/309338/"
+   ],
+   "released": "2026-11-27",
    "notes": "",
    "first": {
     "who": "Kurt",
