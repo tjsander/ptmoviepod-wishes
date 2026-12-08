@@ -53,6 +53,8 @@ print(changed, "wishes confirmed")
 if changed:
     save("wishes.json", wishes)
     wishlib.build_all()
+    left = update.refresh_confirm_page()
+    print(f"confirm page now covers {left} episode(s) with unconfirmed wishes" if left else "all wishes confirmed; confirm page removed")
     if not a.no_publish:
         update.publish([], [])
 # close the review issue for any episode whose wishes are all confirmed (even if this run changed nothing)

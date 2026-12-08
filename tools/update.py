@@ -242,6 +242,26 @@ document.getElementById('copy').onclick=function(){navigator.clipboard.writeText
     (ROOT / "confirm" / "index.html").write_text(page, encoding="utf-8")
 
 
+def refresh_confirm_page(unsure=()):
+    """Rebuild confirm/index.html for every episode that still has unconfirmed wishes (oldest first).
+    `unsure` holds (ep number, movie) pairs the transcriber was unsure about this run, to flag them on the page."""
+    episodes, wishes = {e["n"]: e for e in load("episodes.json")}, load("wishes.json")
+    items = []
+    for n in sorted({w["ep"] for w in wishes if not w.get("confirmed", True)}):
+        e = episodes[n]
+        txt = ROOT / "transcripts" / "txt" / e["file"]
+        clip = None
+        if txt.exists():
+            start, end, _, _ = wish_segment(txt)
+            clip = cut_clip(e["vid"], start, end)
+        items.append((e, [dict(w, sure=(n, w["movie"]) not in unsure) for w in wishes if w["ep"] == n], clip))
+    if items:
+        confirm_page(items)
+    else:
+        (ROOT / "confirm" / "index.html").unlink(missing_ok=True)
+    return len(items)
+
+
 def same_film(movie, known):
     """Return the already-wished film string that is the same film as `movie`, or None."""
     split = lambda s: (norm(re.sub(r"^(the|a|an) ", "", re.sub(r"\s*\(.*$", "", s).lower())), int(m.group(1)) if (m := re.search(r"\((\d{4})", s)) else None)
@@ -262,7 +282,7 @@ def ingest_new_episodes(dry):
         return []
     used = {e["vid"] for e in episodes}
     videos = [v for v in youtube_videos() if v[0] not in used]
-    added, pages = [], []
+    added, unsure = [], set()
     for f in new:
         log(f"new episode: S{f['season']}E{f['episode']:02d} {f['title']} ({f['date']})")
         match = max(videos, key=lambda v: difflib.SequenceMatcher(None, norm(v[1]), norm(f["title"])).ratio(), default=None)
@@ -295,13 +315,12 @@ def ingest_new_episodes(dry):
                 tmdb[d["movie"]] = tmdb_lookup(d["movie"])
             log(f"  wish: {d['movie']} | {d['fmt']} | {d['who']}{'' if d['sure'] else ' (unsure)'}{' | REPEAT' if w['repeat'] else ''}")
         added.append((e, mine))
-        if not dry:
-            pages.append((e, mine, cut_clip(e["vid"], start, end)))
+        unsure |= {(e["n"], d["movie"]) for d in drafted if not d["sure"]}
     if added and not dry:
         save("episodes.json", episodes)
         save("wishes.json", wishes)
         save("tmdb.json", tmdb)
-        confirm_page(pages)
+        refresh_confirm_page(unsure)
     return added
 
 

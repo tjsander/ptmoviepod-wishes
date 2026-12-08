@@ -16,7 +16,7 @@ Every disc wished for at the end of [Physical Therapy: A Movie Podcast](https://
 4. Rebuilds `wishes.md` and the site, commits, pushes, and opens an issue asking for a review.
 
 New wishes are published straight away, marked "unconfirmed". To confirm who made them, open `confirm/index.html`
-(audio clips, generated locally), then run `python3 tools/confirm.py` and paste the results.
+(audio clips, generated locally; it lists every episode that still has unconfirmed wishes, so a missed week stays on it), then run `python3 tools/confirm.py` and paste the results.
 
 ## Doing things by hand
 
