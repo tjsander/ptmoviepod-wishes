@@ -9207,7 +9207,7 @@
    "t": 2454,
    "who": "Sam",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "The Ring (2002)",
    "segs": [
     [
@@ -9246,7 +9246,7 @@
    "t": 2454,
    "who": "Kurt",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "Cape Fear (1991)",
    "segs": [
     [
