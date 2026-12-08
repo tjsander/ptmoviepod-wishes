@@ -9367,7 +9367,7 @@
    "t": 2634,
    "who": "Sam",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "Executive Decision (1996)",
    "segs": [
     [
@@ -9412,7 +9412,7 @@
    "t": 2634,
    "who": "Kurt",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "Columbia Classics Collection, Volume 6",
    "segs": [
     [

@@ -26,7 +26,7 @@ Release status checked 7 Dec 2026.
 - **Everyone:** 42 of 236 wishes have come true, counting guests.
 - **Repeat wishes:** wishing for something already wished for on the show earns a Repeat 🔔 tag and no credit in these numbers. 12 so far.
 - **Counting:** repeat wishes are left out of every number above. Waits run from the episode date to the US release date.
-- **Unconfirmed:** 6 recent wishes were transcribed automatically and are waiting for a human check of who made them.
+- **Unconfirmed:** 4 recent wishes were transcribed automatically and are waiting for a human check of who made them.
 
 | Movie | Format wished for | Format came true? | Wished-for publisher? | Ep. | Episode | Date | Wished by | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -265,7 +265,7 @@ Release status checked 7 Dec 2026.
 | The Ring (2002) | 4K from Arrow Video | Yes (4K, Oct 2024) | No (Paramount, not Arrow) | S3E09 | HORROR PICKS - Pt. 2 | 2026-10-27 | Sam (unconfirmed) |  |
 | Nick of Time (1995) | 4K, probably Kino | No | — | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Kurt (unconfirmed) |  |
 | The Killer (2023) | 4K | Yes (4K, Nov 2024) | n/a (Lionsgate) | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Sam (unconfirmed) |  |
-| Columbia Classics Collection, Volume 6 | 4K box set from Sony | No | — | S3E11 | TEQUILA SUNRISE | 2026-11-30 | Kurt (unconfirmed) | The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode. |
+| Columbia Classics Collection, Volume 6 | 4K box set from Sony | No | — | S3E11 | TEQUILA SUNRISE | 2026-11-30 | Kurt | The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode. |
 
 ## Repeat wishes 🔔
 
@@ -284,7 +284,7 @@ Shame! Each of these had already been wished for on the show.
 | Grindhouse (2007) | Kurt | S3E04 | 2026-08-17 | Arrow big box | Kurt, S2E18 (2025-02-24) | 4K | No |
 | Little Children (2006) | Sam | S3E05 | 2026-08-31 | 4K | Bobby, S1E04 (2024-03-22) | Blu-ray | No |
 | Cape Fear (1991) | Kurt (unconfirmed) | S3E09 | 2026-10-27 | 4K from Arrow Video | Sam, S1E22 (2024-07-26) | 4K from Criterion | No |
-| Executive Decision (1996) | Sam (unconfirmed) | S3E11 | 2026-11-30 | 4K from Arrow Video | Sam, S2E10 (2024-12-14) | 4K from Arrow Video | No |
+| Executive Decision (1996) | Sam | S3E11 | 2026-11-30 | 4K from Arrow Video | Sam, S2E10 (2024-12-14) | 4K from Arrow Video | No |
 
 ## About the table
 
