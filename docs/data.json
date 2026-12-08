@@ -9291,7 +9291,7 @@
    "t": 4988,
    "who": "Kurt",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "Nick of Time (1995)",
    "segs": [
     [
@@ -9328,7 +9328,7 @@
    "t": 4988,
    "who": "Sam",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "The Killer (2023)",
    "segs": [
     [
