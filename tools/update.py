@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep the wish list up to date. Meant to be run daily by a timer.
 
-  0. Apply wisher confirmations from replies on (or the closing of) review issues.
+  0. Apply wisher confirmations from replies on (or the closing of) review issues, and undo release
+     changes the owner replied "wrong: Film" to.
   1. Look at the podcast feed for episodes we don't have yet.
   2. For each new one: fetch the YouTube captions, find the wish segment, ask Claude to
      transcribe the wishes, look the films up on TMDB, and build a page of audio clips
@@ -20,6 +21,7 @@ Useful flags:
 """
 import argparse
 import base64
+import copy
 import datetime
 import difflib
 import email.utils
@@ -308,9 +310,9 @@ def confirm_all(wishes, eps):
     return len(hits)
 
 
-def review_issues(state):
-    r = run(["gh", "issue", "list", "--state", state, "--limit", "200", "--search", '"Review: new wishes from" in:title',
-             "--json", "number,title,state,comments"], cwd=ROOT)
+def review_issues(state, search='"Review: new wishes from" in:title'):
+    r = run(["gh", "issue", "list", "--state", state, "--limit", "200", "--search", search,
+             "--json", "number,title,state,body,comments"], cwd=ROOT)
     if r.returncode:
         log("could not read review issues:", r.stderr.strip()[-200:])
         return []
@@ -344,8 +346,11 @@ def confirm_from_issues(wishes, codes):
 
 
 def close_confirmed_issues(wishes, codes):
-    """Close open review issues whose episodes are all confirmed."""
+    """Close open review issues whose episodes are all confirmed, unless they also report release changes
+    (those stay open until closed by hand, which accepts the changes)."""
     for issue in review_issues("open"):
+        if UNDO_MARK.search(issue.get("body") or ""):
+            continue
         eps = [codes[c] for c in REVIEW_TITLE.findall(issue["title"]) if c in codes]
         if eps and all(w.get("confirmed", True) for w in wishes if w["ep"] in eps):
             names = ", ".join(REVIEW_TITLE.findall(issue["title"]))
@@ -470,8 +475,9 @@ def month(iso):
     return datetime.date.fromisoformat(iso).strftime("%b %Y")
 
 
-def check_releases(dry, baseline=False):
-    """Look for new Blu-ray.com listings for every wish that hasn't come true; return a list of report lines."""
+def check_releases(dry, baseline=False, undo=None):
+    """Look for new Blu-ray.com listings for every wish that hasn't come true; return a list of report lines.
+    Each film whose status changes gets its previous outcome recorded in `undo` (see remember_before)."""
     outcomes, wishes = load("outcomes.json"), load("wishes.json")
     seen = load("seen_releases.json") if (DATA / "seen_releases.json").exists() else {}
     overrides = load("search_overrides.json")
@@ -492,11 +498,14 @@ def check_releases(dry, baseline=False):
             if iso and iso != o.get("released"):
                 o["released"] = iso
             if o.get("released"):
+                prev = copy.deepcopy(o)
                 kind = o["detail"].split(" ")[0].rstrip(",")
                 released = datetime.date.fromisoformat(o["released"]) <= TODAY
                 new_status = "yes" if released else "announced"
                 new_detail = f"{kind}, {month(o['released'])}" if released else f"{kind} due {month(o['released'])}"
                 if new_status != status or o["released"] != before:
+                    prev["released"] = before
+                    remember_before(undo, movie, key, prev)
                     report.append(f"**{movie}**: {status} → {new_status} ({new_detail}, {o['pub']}) {o['urls'][0]}")
                     o["status"], o["detail"], status = new_status, new_detail, new_status
             if status == "yes":
@@ -541,6 +550,7 @@ def check_releases(dry, baseline=False):
         else:
             new = dict(status="listed", detail=kind)
         if wishlib.RANK[new["status"]] > wishlib.RANK[status]:
+            remember_before(undo, movie, key, o)
             outcomes[key or movie] = dict(new, pub=best["pub"], urls=[best["url"]], released=best["iso"], manual=False)
             report.append(f"  ↳ **{movie}**: {status} → {new['status']} ({new['detail']}, {best['pub']})")
     if not dry:
@@ -550,7 +560,7 @@ def check_releases(dry, baseline=False):
     return report
 
 
-def check_bsky(dry, state):
+def check_bsky(dry, state, undo=None):
     """Apply release announcements Disc Connected posted on Bluesky since the last look; return report lines."""
     since = state.get("last_bsky") or (state.get("last_release_check", TODAY.isoformat()) + "T00:00:00Z")
     try:
@@ -593,6 +603,7 @@ def check_bsky(dry, state):
         else:
             new = dict(status="listed", detail=kind)
         if wishlib.RANK[new["status"]] > wishlib.RANK[status]:
+            remember_before(undo, movie, key, o)
             outcomes[key or movie] = dict(new, pub=best["pub"], urls=[best["url"]], released=best["iso"], manual=False)
             report.append(f"  ↳ **{movie}**: {status} → {new['status']} ({new['detail']}, {best['pub']})")
     if not dry:
@@ -602,9 +613,59 @@ def check_bsky(dry, state):
     return report
 
 
+# ---------------------------------------------------------------- undoing release changes
+
+UNDO_MARK = re.compile(r"<!-- release-undo (.*?) -->", re.S)
+WRONG = re.compile(r"^\s*wrong:\s*(.+?)\s*$", re.I | re.M)
+
+
+def remember_before(undo, movie, key, o):
+    """Record a film's outcome before this run first changed it, so a "wrong:" reply can put it back."""
+    if undo is not None and movie not in undo:
+        undo[movie] = dict(key=key or movie, before=copy.deepcopy(o) if o else None)
+
+
+def undo_from_issues(dry=False, reply=True):
+    """Apply the repo owner's "wrong: Film" replies on review issues: put the film's release status back to what it
+    was before that issue's change and mark it as judged by hand. Each handled reply gets an answer quoting its link,
+    which is how a later run knows to skip it. Returns how many films were put back."""
+    owner = run(["gh", "repo", "view", "--json", "owner", "--jq", ".owner.login"], cwd=ROOT).stdout.strip()
+    if not owner:
+        return 0
+    outcomes, undone = load("outcomes.json"), 0
+    for issue in review_issues("all", '"Review:" in:title'):
+        m = UNDO_MARK.search(issue.get("body") or "")
+        mine = [c for c in issue.get("comments", []) if (c.get("author") or {}).get("login") == owner]
+        if not m or not any(WRONG.search(c["body"]) for c in mine):
+            continue
+        changes = json.loads(m.group(1))
+        for i, c in enumerate(mine):
+            names = WRONG.findall(c["body"])
+            if not names or any(c["url"] in later["body"] for later in mine[i + 1:]):
+                continue
+            answer = []
+            for name in names:
+                hits = [mv for mv in changes if norm(mv) == norm(name)] or [mv for mv in changes if norm(mv).startswith(norm(name))]
+                if len(hits) != 1:
+                    answer.append(f"- Couldn't tell which change “{name}” means. This issue changed: " + ", ".join(changes) + ".")
+                    continue
+                movie, ch = hits[0], changes[hits[0]]
+                before = ch["before"] or dict(status="no", detail="", pub=None, urls=[], released=None)
+                outcomes[ch["key"]] = dict(before, manual=True)
+                undone += 1
+                log(f"issue #{issue['number']}: undid {movie} (back to {before['status']})")
+                answer.append(f"- Undid **{movie}**: back to “{before['status']}”{' (' + before['detail'] + ')' if before.get('detail') else ''}. "
+                              "It is now judged by hand; edit `data/outcomes.json` to change it.")
+            if reply and not dry:
+                run(["gh", "issue", "comment", str(issue["number"]), "--body", "\n".join(answer + ["", f"(Re: {c['url']})"])], cwd=ROOT)
+    if undone and not dry:
+        save("outcomes.json", outcomes)
+    return undone
+
+
 # ---------------------------------------------------------------- publish
 
-def publish(added, report, confirmed=0):
+def publish(added, report, confirmed=0, undo=None, undone=0):
     git = lambda *a: run(["git", "-C", str(ROOT), *a])
     if git("rev-parse", "--is-inside-work-tree").returncode:
         log("not a git repository; nothing published")
@@ -613,7 +674,7 @@ def publish(added, report, confirmed=0):
     if not git("diff", "--cached", "--quiet").returncode:
         log("nothing changed")
         return
-    bits = [f"{len(w)} wishes from {wishlib.ep_code(e)}" for e, w in added] + ([f"{len(report)} release updates"] if report else []) + ([f"{confirmed} wishes confirmed"] if confirmed else [])
+    bits = [f"{len(w)} wishes from {wishlib.ep_code(e)}" for e, w in added] + ([f"{len(report)} release updates"] if report else []) + ([f"{confirmed} wishes confirmed"] if confirmed else []) + ([f"{undone} release changes undone"] if undone else [])
     git("commit", "-m", "Update wish list: " + (", ".join(bits) or "refresh"))
     if git("remote").stdout.strip():
         p = git("push")
@@ -634,6 +695,11 @@ def publish(added, report, confirmed=0):
                  "If a title or format is wrong, edit `data/wishes.json` and run `python3 tools/update.py --skip-releases`.", ""]
     if report:
         body += ["### Release changes found (Blu-ray.com and Disc Connected on Bluesky)", "", "These were applied automatically from title matches, so please check them.", ""] + [f"- {line}" if not line.startswith("  ") else line for line in report]
+        if undo:
+            body += ["", "**If a change is wrong**, reply `wrong: Film title` (one per line; the start of the title is enough). The next daily update "
+                     "(or `python3 tools/confirm.py --issues`) puts the old status back and marks the film as judged by hand. "
+                     "**Close this issue** once you've checked the rest; closing accepts them.", "",
+                     "<!-- release-undo " + json.dumps(undo, ensure_ascii=False).replace("--", "\u002d\u002d") + " -->"]
     title = "Review: " + (", ".join(f"new wishes from {wishlib.ep_code(e)}" for e, _ in added) or "release status changes")
     issue = run(["gh", "issue", "create", "--title", title, "--body", "\n".join(body)], cwd=ROOT)
     log("review issue:", issue.stdout.strip() or issue.stderr.strip()[-200:])
@@ -662,13 +728,15 @@ def main():
     if confirmed and not a.dry_run:
         save("wishes.json", wishes)
         refresh_confirm_page()
+    undone = undo_from_issues(a.dry_run, reply=not a.no_publish)
+    undo = {}
     added = ingest_new_episodes(a.dry_run)
     last = state.get("last_release_check")
     due = not last or (TODAY - datetime.date.fromisoformat(last)).days >= 7
     report = []
     if not a.skip_releases and (a.releases or due or added):
         log("checking Blu-ray.com…")
-        report = check_releases(a.dry_run)
+        report = check_releases(a.dry_run, undo=undo)
         for line in report:
             log(" ", line)
         if not a.dry_run:
@@ -676,7 +744,7 @@ def main():
             save("state.json", state)
     if not a.skip_releases:
         log("checking Disc Connected on Bluesky…")
-        extra = check_bsky(a.dry_run, state)
+        extra = check_bsky(a.dry_run, state, undo=undo)
         for line in extra:
             log(" ", line)
         report += extra
@@ -685,7 +753,7 @@ def main():
         return
     wishlib.build_all()
     if not a.no_publish:
-        publish(added, report, confirmed)
+        publish(added, report, confirmed, undo, undone)
         if confirmed:
             close_confirmed_issues(load("wishes.json"), episode_codes())
 

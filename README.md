@@ -23,6 +23,11 @@ New wishes are published straight away, marked "unconfirmed". To confirm who mad
 - **Locally:** open `confirm/index.html` (audio clips, generated locally; it lists every episode that still has
   unconfirmed wishes, so a missed week stays on it), then run `python3 tools/confirm.py` and paste the results.
 
+Release status changes are applied straight away too, and listed on a review issue. If one is wrong, reply
+`wrong: Film title` on that issue: the next daily update puts the film's old status back and marks it as judged by hand
+(`"manual": true`). Close the issue once you've checked it; closing accepts the rest. Issues opened before this existed
+have no record of the old status, so fix those in `data/outcomes.json`.
+
 ## Doing things by hand
 
 | To | Run |
@@ -31,7 +36,7 @@ New wishes are published straight away, marked "unconfirmed". To confirm who mad
 | Force a Blu-ray.com check | `python3 tools/update.py --releases` |
 | See what would happen, changing nothing | `python3 tools/update.py --dry-run` |
 | Confirm an episode as transcribed | `python3 tools/confirm.py --ok S3E08` |
-| Apply review-issue replies now | `python3 tools/confirm.py --issues` |
+| Apply review-issue replies (and `wrong:` undos) now | `python3 tools/confirm.py --issues` |
 
 Fix a wrong title, format or wisher by editing `data/wishes.json`; fix a release status in `data/outcomes.json`
 (set `"manual": true` to stop the checker changing it). The headings and the "About the table" notes in `wishes.md`
