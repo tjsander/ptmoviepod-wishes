@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Keep the wish list up to date. Meant to be run daily by a timer.
 
+  0. Apply wisher confirmations from replies on (or the closing of) review issues.
   1. Look at the podcast feed for episodes we don't have yet.
   2. For each new one: fetch the YouTube captions, find the wish segment, ask Claude to
      transcribe the wishes, look the films up on TMDB, and build a page of audio clips
@@ -262,6 +263,95 @@ def refresh_confirm_page(unsure=()):
     return len(items)
 
 
+
+# ---------------------------------------------------------------- confirming wishers
+
+REGULARS = {"Kurt", "Sam", "Bobby", "Kimberly"}
+REVIEW_TITLE = re.compile(r"new wishes from (S\d+E\d+)")
+
+
+def episode_codes():
+    return {wishlib.ep_code(e): e["n"] for e in load("episodes.json")}
+
+
+def apply_lines(wishes, codes, lines, only=None):
+    """Apply "S3E08 | Film (Year) | Name" lines to `wishes`; return how many wishes changed.
+    "Not sure" leaves a wish unconfirmed. `only`, if given, is the episode numbers the lines may touch."""
+    changed = 0
+    for line in lines:
+        parts = [x.strip() for x in line.strip().strip("`").split(" | ")]
+        if len(parts) != 3 or parts[0] not in codes:
+            continue
+        code, movie, who = parts
+        if only is not None and codes[code] not in only:
+            continue
+        hits = [w for w in wishes if w["ep"] == codes[code] and w["movie"] == movie]
+        if not hits:
+            log("no such wish:", line.strip())
+            continue
+        if who.lower() == "not sure":
+            continue
+        for w in hits:
+            if w["who"] != who:
+                log(f"{code} {movie}: {w['who']} → {who}")
+            if w["who"] != who or not w.get("confirmed", True):
+                changed += 1
+            w["who"], w["guest"], w["confirmed"] = who, who not in REGULARS, True
+    return changed
+
+
+def confirm_all(wishes, eps):
+    """Confirm every wish in the episode numbers `eps` as transcribed; return how many changed."""
+    hits = [w for w in wishes if w["ep"] in eps and not w.get("confirmed", True)]
+    for w in hits:
+        w["confirmed"] = True
+    return len(hits)
+
+
+def review_issues(state):
+    r = run(["gh", "issue", "list", "--state", state, "--limit", "200", "--search", '"Review: new wishes from" in:title',
+             "--json", "number,title,state,comments"], cwd=ROOT)
+    if r.returncode:
+        log("could not read review issues:", r.stderr.strip()[-200:])
+        return []
+    return json.loads(r.stdout or "[]")
+
+
+def confirm_from_issues(wishes, codes):
+    """Apply the repo owner's replies on review issues: "ok" confirms the issue's episodes as transcribed,
+    "S3E08 | Film (Year) | Name" lines confirm or correct single wishes, and closing the issue confirms whatever is left."""
+    pending = {w["ep"] for w in wishes if not w.get("confirmed", True)}
+    if not pending:
+        return 0
+    owner = run(["gh", "repo", "view", "--json", "owner", "--jq", ".owner.login"], cwd=ROOT).stdout.strip()
+    changed = 0
+    for issue in review_issues("all"):
+        eps = {codes[c] for c in REVIEW_TITLE.findall(issue["title"]) if c in codes} & pending
+        if not eps:
+            continue
+        n = 0
+        for c in issue.get("comments", []):
+            if not owner or (c.get("author") or {}).get("login") != owner:
+                continue
+            body = c.get("body", "").strip()
+            n += confirm_all(wishes, eps) if re.fullmatch(r"(?i)ok\W*", body) else apply_lines(wishes, codes, body.splitlines(), eps)
+        if issue["state"] == "CLOSED":
+            n += confirm_all(wishes, eps)
+        if n:
+            log(f"issue #{issue['number']}: {n} wishes confirmed")
+        changed += n
+    return changed
+
+
+def close_confirmed_issues(wishes, codes):
+    """Close open review issues whose episodes are all confirmed."""
+    for issue in review_issues("open"):
+        eps = [codes[c] for c in REVIEW_TITLE.findall(issue["title"]) if c in codes]
+        if eps and all(w.get("confirmed", True) for w in wishes if w["ep"] in eps):
+            names = ", ".join(REVIEW_TITLE.findall(issue["title"]))
+            run(["gh", "issue", "close", str(issue["number"]), "--comment", f"All {names} wishes confirmed."], cwd=ROOT)
+            log(f"closed issue #{issue['number']}")
+
 def same_film(movie, known):
     """Return the already-wished film string that is the same film as `movie`, or None."""
     split = lambda s: (norm(re.sub(r"^(the|a|an) ", "", re.sub(r"\s*\(.*$", "", s).lower())), int(m.group(1)) if (m := re.search(r"\((\d{4})", s)) else None)
@@ -514,7 +604,7 @@ def check_bsky(dry, state):
 
 # ---------------------------------------------------------------- publish
 
-def publish(added, report):
+def publish(added, report, confirmed=0):
     git = lambda *a: run(["git", "-C", str(ROOT), *a])
     if git("rev-parse", "--is-inside-work-tree").returncode:
         log("not a git repository; nothing published")
@@ -523,7 +613,7 @@ def publish(added, report):
     if not git("diff", "--cached", "--quiet").returncode:
         log("nothing changed")
         return
-    bits = [f"{len(w)} wishes from {wishlib.ep_code(e)}" for e, w in added] + ([f"{len(report)} release updates"] if report else [])
+    bits = [f"{len(w)} wishes from {wishlib.ep_code(e)}" for e, w in added] + ([f"{len(report)} release updates"] if report else []) + ([f"{confirmed} wishes confirmed"] if confirmed else [])
     git("commit", "-m", "Update wish list: " + (", ".join(bits) or "refresh"))
     if git("remote").stdout.strip():
         p = git("push")
@@ -536,7 +626,11 @@ def publish(added, report):
                  f"Wishes were transcribed automatically and are live, marked unconfirmed. [Listen to the segment](https://www.youtube.com/watch?v={e['vid']}&t={e['t']}s).", "",
                  "| Film | Format | Wished by | Sure? |", "|---|---|---|---|"]
         body += [f"| {w['movie']} | {w['fmt']} | {w['who']} | {'yes' if w.get('sure') else '**no**'} |" for w in wishes]
-        body += ["", "To confirm: open `confirm/index.html` on the machine that ran the update, check each wisher, then run `python3 tools/confirm.py` and paste the results. "
+        body += ["", "**To confirm**, do one of these. The next daily update applies it (or run `python3 tools/confirm.py --issues`):", "",
+                 "- Close this issue, or reply `ok`, to confirm every wish as transcribed.",
+                 "- Reply with any of these lines, with the name corrected. Write `Not sure` to leave one unconfirmed; close the issue to confirm the rest.", "",
+                 "```"] + [f"{wishlib.ep_code(e)} | {w['movie']} | {w['who']}" for w in wishes] + ["```", "",
+                 "Or open `confirm/index.html` on the machine that ran the update (it has the audio clips), then run `python3 tools/confirm.py` and paste the results. "
                  "If a title or format is wrong, edit `data/wishes.json` and run `python3 tools/update.py --skip-releases`.", ""]
     if report:
         body += ["### Release changes found (Blu-ray.com and Disc Connected on Bluesky)", "", "These were applied automatically from title matches, so please check them.", ""] + [f"- {line}" if not line.startswith("  ") else line for line in report]
@@ -563,6 +657,11 @@ def main():
         check_releases(a.dry_run, baseline=True)
         log("baseline recorded")
         return
+    codes, wishes = episode_codes(), load("wishes.json")
+    confirmed = confirm_from_issues(wishes, codes)
+    if confirmed and not a.dry_run:
+        save("wishes.json", wishes)
+        refresh_confirm_page()
     added = ingest_new_episodes(a.dry_run)
     last = state.get("last_release_check")
     due = not last or (TODAY - datetime.date.fromisoformat(last)).days >= 7
@@ -586,7 +685,9 @@ def main():
         return
     wishlib.build_all()
     if not a.no_publish:
-        publish(added, report)
+        publish(added, report, confirmed)
+        if confirmed:
+            close_confirmed_issues(load("wishes.json"), episode_codes())
 
 
 if __name__ == "__main__":

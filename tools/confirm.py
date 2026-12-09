@@ -8,6 +8,11 @@ Paste the results box from confirm/index.html on standard input, one wish per li
 or confirm everything from an episode as transcribed:
 
     python3 tools/confirm.py --ok S3E08
+
+or apply replies on the GitHub review issues now instead of waiting for the daily update
+(reply "ok", reply with lines like the above, or close the issue to confirm the rest):
+
+    python3 tools/confirm.py --issues
 """
 import argparse
 import sys
@@ -20,35 +25,18 @@ from wishlib import load, save  # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--ok", metavar="EPISODE", help="confirm every wish in this episode as transcribed, e.g. S3E08")
+ap.add_argument("--issues", action="store_true", help="apply replies on (and the closing of) GitHub review issues")
 ap.add_argument("--no-publish", action="store_true")
 a = ap.parse_args()
 
-codes = {wishlib.ep_code(e): e["n"] for e in load("episodes.json")}
+codes = update.episode_codes()
 wishes = load("wishes.json")
-regulars = {"Kurt", "Sam", "Bobby", "Kimberly"}
-changed = 0
 if a.ok:
-    for w in wishes:
-        if w["ep"] == codes[a.ok] and not w.get("confirmed", True):
-            w["confirmed"] = True
-            changed += 1
+    changed = update.confirm_all(wishes, {codes[a.ok]})
+elif a.issues:
+    changed = update.confirm_from_issues(wishes, codes)
 else:
-    for line in sys.stdin:
-        parts = [x.strip() for x in line.split(" | ")]
-        if len(parts) != 3:
-            continue
-        code, movie, who = parts
-        hits = [w for w in wishes if w["ep"] == codes.get(code) and w["movie"] == movie]
-        if not hits:
-            print("no such wish:", line.strip())
-            continue
-        if who.lower() == "not sure":
-            continue
-        for w in hits:
-            if w["who"] != who:
-                print(f"{code} {movie}: {w['who']} → {who}")
-            w["who"], w["guest"], w["confirmed"] = who, who not in regulars, True
-            changed += 1
+    changed = update.apply_lines(wishes, codes, sys.stdin)
 print(changed, "wishes confirmed")
 if changed:
     save("wishes.json", wishes)
@@ -56,12 +44,7 @@ if changed:
     left = update.refresh_confirm_page()
     print(f"confirm page now covers {left} episode(s) with unconfirmed wishes" if left else "all wishes confirmed; confirm page removed")
     if not a.no_publish:
-        update.publish([], [])
+        update.publish([], [], changed)
 # close the review issue for any episode whose wishes are all confirmed (even if this run changed nothing)
 if not a.no_publish:
-    for code, n in codes.items():
-        if any(w["ep"] == n for w in wishes) and all(w.get("confirmed", True) for w in wishes if w["ep"] == n):
-            for num in update.run(["gh", "issue", "list", "--state", "open", "--search", f'"Review: new wishes from {code}" in:title',
-                                   "--json", "number", "--jq", ".[].number"], cwd=wishlib.ROOT).stdout.split():
-                update.run(["gh", "issue", "close", num, "--comment", f"All {code} wishes confirmed."], cwd=wishlib.ROOT)
-                print(f"closed issue #{num}")
+    update.close_confirmed_issues(wishes, codes)
