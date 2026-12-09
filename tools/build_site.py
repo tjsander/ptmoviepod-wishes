@@ -204,8 +204,8 @@ footer p { margin: 0 0 8px; }
     <table id="wishes" class="cards">
       <thead><tr>
         <th data-k="movie"><button type="button">Film</button></th>
-        <th data-k="fmt"><button type="button">Wished for</button></th>
-        <th data-k="status"><button type="button">Came true?</button></th>
+        <th data-k="fmt"><button type="button">Format</button></th>
+        <th data-k="status"><button type="button">Granted?</button></th>
         <th data-k="epn" aria-sort="ascending"><button type="button">Episode</button></th>
         <th data-k="who"><button type="button">Wished by</button></th>
       </tr></thead>
@@ -276,7 +276,7 @@ footer p { margin: 0 0 8px; }
   var people = [], seen = {};
   rows.forEach(function (r) { var w = r.guest ? 'Guests' : r.who; if (!seen[w]) { seen[w] = 1; people.push(w); } });
   ['Kurt', 'Sam', 'Bobby', 'Kimberly', 'Guests'].filter(function (p) { return seen[p]; }).forEach(function (p) { $('who').appendChild(el('option', { value: p, text: p })); });
-  [['', 'All'], ['yes', 'Came true'], ['announced', 'Announced'], ['partly', 'Partly'], ['listed', 'Listed, no date'], ['no', 'No'], ['repeat', 'Repeats 🔔']].forEach(function (c) {
+  [['', 'All'], ['yes', 'Granted'], ['announced', 'Announced'], ['partly', 'Partly'], ['listed', 'Listed, no date'], ['no', 'No'], ['repeat', 'Repeats 🔔']].forEach(function (c) {
     var n = c[0] === 'repeat' ? reps.length : c[0] ? counted.filter(function (r) { return r.status === c[0]; }).length : counted.length;
     var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': c[0] === '' ? 'true' : 'false', 'data-s': c[0], text: c[1] + ' (' + n + ')' });
     b.addEventListener('click', function () { state.status = c[0]; [].forEach.call($('chips').children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); });
@@ -362,7 +362,7 @@ footer p { margin: 0 0 8px; }
   }
   function epLink(x) { return el('a', { class: 'ep', href: 'https://www.youtube.com/watch?v=' + x.vid + (x.t ? '&t=' + x.t + 's' : ''), target: '_blank', rel: 'noopener', text: x.ep }); }
   function outcomeCell(r, tag) {
-    var out = el('td', { 'data-l': 'Came true' }, [el('span', { class: 'pill s-' + r.status, text: LABEL[r.status] })]);
+    var out = el('td', { 'data-l': 'Granted?' }, [el('span', { class: 'pill s-' + r.status, text: LABEL[r.status] })]);
     if (tag && r.repeat) out.appendChild(el('span', { class: 'pill s-repeat', text: 'Repeat 🔔' }));
     var bits = [];
     if (r.status === 'listed') bits.push((r.detail || '').replace(' listed with no date', '') + ' listed with no date');
@@ -382,7 +382,7 @@ footer p { margin: 0 0 8px; }
   }
   function rowNode(r) {
     var ep = el('td', { 'data-l': 'Episode' }, [epLink(r), el('span', { class: 'sub', text: r.epTitle + ' · ' + fmtDate(r.date) })]);
-    return el('tr', {}, [movieCell(r), el('td', { 'data-l': 'Wished for', text: r.fmt }), outcomeCell(r, true), ep, el('td', { 'data-l': 'Wished by' }, [r.who + (r.guest ? ' (guest)' : '')].concat(r.confirmed === false ? [el('span', { class: 'sub', text: 'unconfirmed' })] : []))]);
+    return el('tr', {}, [movieCell(r), el('td', { 'data-l': 'Format', text: r.fmt }), outcomeCell(r, true), ep, el('td', { 'data-l': 'Wished by' }, [r.who + (r.guest ? ' (guest)' : '')].concat(r.confirmed === false ? [el('span', { class: 'sub', text: 'unconfirmed' })] : []))]);
   }
   function sortVal(r, k) {
     if (k === 'status') return ORDER[r.status];
@@ -472,7 +472,7 @@ def outcome_cell(r, tag=False):
     else:
         sub = esc(sub)
     shame = '<span class="pill s-repeat">Repeat 🔔</span>' if tag and r["repeat"] else ""
-    return f'<td data-l="Came true"><span class="pill s-{r["status"]}">{LABEL[r["status"]]}</span>{shame}' + (f'<span class="sub">{sub}</span>' if sub else "") + "</td>"
+    return f'<td data-l="Granted?"><span class="pill s-{r["status"]}">{LABEL[r["status"]]}</span>{shame}' + (f'<span class="sub">{sub}</span>' if sub else "") + "</td>"
 
 
 def who_text(r):
@@ -480,7 +480,7 @@ def who_text(r):
 
 
 def row_html(r):
-    return (f'<tr>{film_cell(r)}<td data-l="Wished for">{esc(r["fmt"])}</td>{outcome_cell(r, True)}'
+    return (f'<tr>{film_cell(r)}<td data-l="Format">{esc(r["fmt"])}</td>{outcome_cell(r, True)}'
             f'<td data-l="Episode"><a class="ep" href="{yt(r)}">{r["ep"]}</a><span class="sub">{esc(r["epTitle"])} · {pretty(r["date"])}</span></td>'
             f'<td data-l="Wished by">{who_text(r)}</td></tr>')
 
