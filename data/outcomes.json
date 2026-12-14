@@ -350,8 +350,8 @@
   "manual": false
  },
  "Passenger 57": {
-  "status": "announced",
-  "detail": "4K due Dec 2026",
+  "status": "yes",
+  "detail": "4K, Dec 2026",
   "pub": "Toy Robot Video",
   "urls": [
    "https://www.blu-ray.com/movies/Passenger-57-4K-Blu-ray/419322/"
@@ -655,8 +655,8 @@
   "manual": false
  },
  "The Host": {
-  "status": "announced",
-  "detail": "4K due Dec 2026",
+  "status": "yes",
+  "detail": "4K, Dec 2026",
   "pub": "Magnolia Pictures",
   "urls": [
    "https://www.blu-ray.com/movies/The-Host-4K-Blu-ray/423823/"
@@ -736,6 +736,26 @@
    "https://www.blu-ray.com/movies/Manhunter-4K-Standard-Edition--Blu-ray/309338/"
   ],
   "released": "2026-11-27",
+  "manual": false
+ },
+ "Assassins (1995)": {
+  "status": "announced",
+  "detail": "4K due Mar 2027",
+  "pub": "Arrow",
+  "urls": [
+   "https://www.blu-ray.com/movies/Assassins-4K-Blu-ray/426831/"
+  ],
+  "released": "2027-03-23",
+  "manual": false
+ },
+ "Dog Day Afternoon (1975)": {
+  "status": "listed",
+  "detail": "4K",
+  "pub": "Warner Bros.",
+  "urls": [
+   "https://www.blu-ray.com/movies/Dog-Day-Afternoon-4K-Blu-ray/426921/"
+  ],
+  "released": null,
   "manual": false
  }
 }

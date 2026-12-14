@@ -1495,6 +1495,13 @@
    "seen": "2026-10-17",
    "pub": "Well Go USA",
    "iso": "2013-05-07"
+  },
+  "https://www.blu-ray.com/movies/Assassins-4K-Blu-ray/426831/": {
+   "name": "Assassins 4K (1995)",
+   "uhd": true,
+   "seen": "2026-12-14",
+   "pub": "Arrow",
+   "iso": "2027-03-23"
   }
  },
  "Miami Vice (2006)": {
@@ -1607,6 +1614,13 @@
    "name": "Dog Day Afternoon (1975)",
    "uhd": false,
    "seen": "2026-10-13"
+  },
+  "https://www.blu-ray.com/movies/Dog-Day-Afternoon-4K-Blu-ray/426921/": {
+   "name": "Dog Day Afternoon 4K (1975)",
+   "uhd": true,
+   "seen": "2026-12-14",
+   "pub": "Warner Bros.",
+   "iso": null
   }
  },
  "Knowing (2009)": {

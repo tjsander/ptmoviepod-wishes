@@ -2,7 +2,7 @@
 
 ## Physical Therapy: A Movie Podcast — physical media wishes
 
-Release status checked 7 Dec 2026.
+Release status checked 14 Dec 2026.
 
 ## Leader board
 
@@ -10,20 +10,20 @@ Release status checked 7 Dec 2026.
 |---|---|---|---|---|---|
 | Wishes made | 98 | 93 | 18 | 11 | 16 |
 | Repeat wishes 🔔 (shame, not counted) | 🙈 3 | 🤡 8 | 🙈 1 | 😇 0 | 😇 0 |
-| Came true (wished format released in the US) | 21 (21%) | 16 (17%) | 1 (6%) | 0 (0%) | 4 (25%) |
-| Announced with a release date | 4 | 1 | 0 | 0 | 0 |
-| Listed with no date yet | 3 | 7 | 0 | 1 | 0 |
+| Came true (wished format released in the US) | 22 (22%) | 17 (18%) | 1 (6%) | 0 (0%) | 4 (25%) |
+| Announced with a release date | 3 | 1 | 0 | 0 | 0 |
+| Listed with no date yet | 3 | 8 | 0 | 1 | 0 |
 | Partly came true | 1 | 2 | 0 | 0 | 0 |
-| Will come true (announced + listed + half for partly) | 7.5 | 9 | 0 | 1 | 0 |
+| Will come true (announced + listed + half for partly) | 6.5 | 10 | 0 | 1 | 0 |
 | Fastest wish granted | Them!, 54 days | Invaders from Mars, -1003 days | The Crying Game, 816 days | — | Teenage Mutant Ninja Turtles II: The Secret of the Ooze, 152 days |
 | Longest wait for a granted wish | Mars Attacks!, 802 days | Day of the Dead, 824 days | The Crying Game, 816 days | — | Visitor Q, 554 days |
-| Average wait for a granted wish | 350 days | 186 days | 816 days | — | 374 days |
-| Granted (came true + will come true) | 🥇 28.5 (29%) | 🥈 25 (27%) | 1 (6%) | 1 (9%) | 🥉 4 (25%) |
+| Average wait for a granted wish | 362 days | 214 days | 816 days | — | 374 days |
+| Granted (came true + will come true) | 🥇 28.5 (29%) | 🥈 27 (29%) | 1 (6%) | 1 (9%) | 🥉 4 (25%) |
 
 - **Kimberly:** no wish granted yet. The closest is Spartacus, which Blu-ray.com lists from Criterion with no date.
 - **Guests:** 6 guests made 16 wishes between them. Drew Hanks made the most (6) and has had 3 granted: Night of the Juggler and Visitor Q and Teenage Mutant Ninja Turtles II: The Secret of the Ooze.
 - **Most-wished film:** Django Unchained, wished three times by Sam and still not on 4K.
-- **Everyone:** 42 of 236 wishes have come true, counting guests.
+- **Everyone:** 44 of 236 wishes have come true, counting guests.
 - **Repeat wishes:** wishing for something already wished for on the show earns a Repeat 🔔 tag and no credit in these numbers. 12 so far.
 - **Counting:** repeat wishes are left out of every number above. Waits run from the episode date to the US release date.
 
@@ -127,7 +127,7 @@ Release status checked 7 Dec 2026.
 | The French Connection (1971) | 4K | No | — | S2E13 | NO COUNTRY FOR OLD MEN (2007) with Eric Thompson | 2025-01-17 | Sam | Pivoted from There Will Be Blood |
 | The Punisher (1989) | 4K | No | — | S2E14 | Comic Book Movies | 2025-01-27 | Sam |  |
 | The Fly (1986) | 4K | No | — | S2E14 | Comic Book Movies | 2025-01-27 | Kurt |  |
-| Passenger 57 (1992) | 4K Arrow big box | Announced (4K due Dec 2026) | No (Toy Robot Video, not Arrow) | S2E15 | SUDDEN DEATH (1995) | 2025-02-03 | Sam |  |
+| Passenger 57 (1992) | 4K Arrow big box | Yes (4K, Dec 2026) | No (Toy Robot Video, not Arrow) | S2E15 | SUDDEN DEATH (1995) | 2025-02-03 | Sam |  |
 | Her (2013) | 4K | No | — | S2E15 | SUDDEN DEATH (1995) | 2025-02-03 | Kurt |  |
 | The Straight Story (1999) | 4K | Not yet (4K listed with no date) | n/a (Criterion) | S2E16 | David Lynch with Bobby Sevenich | 2025-02-10 | Sam |  |
 | When Harry Met Sally... (1989) | 4K from Shout Factory | No (4K import only (Germany)) | — | S2E16 | David Lynch with Bobby Sevenich | 2025-02-10 | Kurt |  |
@@ -147,17 +147,17 @@ Release status checked 7 Dec 2026.
 | Godzilla Heisei-era films (box set) | Criterion box set | No | — | S2E23 | GODZILLA (1954-2023) with Drew Hanks & Joel Jensen | 2025-04-14 | Sam |  |
 | Visitor Q (2001) | Second Sight release | Yes (Blu-ray, Oct 2026) | No (Radiance Films, not Second Sight) | S2E23 | GODZILLA (1954-2023) with Drew Hanks & Joel Jensen | 2025-04-14 | Drew Hanks (guest) |  |
 | Original Heisei-era poster art included in that Godzilla set | Criterion box set | No | — | S2E23 | GODZILLA (1954-2023) with Drew Hanks & Joel Jensen | 2025-04-14 | Joel Jensen (guest) |  |
-| The Host (2006) | 4K | Announced (4K due Dec 2026) | n/a (Magnolia Pictures) | S2E23 | GODZILLA (1954-2023) with Drew Hanks & Joel Jensen | 2025-04-14 | Kurt |  |
+| The Host (2006) | 4K | Yes (4K, Dec 2026) | n/a (Magnolia Pictures) | S2E23 | GODZILLA (1954-2023) with Drew Hanks & Joel Jensen | 2025-04-14 | Kurt |  |
 | Austin Powers trilogy | 4K box set | No (first film only, UK 4K import (Nov 2024)) | — | S2E24 | UNCLE BUCK (1989) with Cinema Possessed | 2025-05-10 | Kurt |  |
 | The Great Outdoors (1988) | Kino Lorber 4K | Yes (4K, May 2026) | Yes (Kino Lorber) | S2E24 | UNCLE BUCK (1989) with Cinema Possessed | 2025-05-10 | Sam |  |
 | The 13th Warrior (1999) | 4K from Arrow Video | No | — | S2E25 | CONSTANTINE (2005) | 2025-05-23 | Sam |  |
 | A24 back catalog (e.g. Lady Bird, Moonlight, Hereditary) | 4K from A24 | No | — | S2E25 | CONSTANTINE (2005) | 2025-05-23 | Kurt |  |
-| Assassins (1995) | 4K from Arrow or Kino | No | — | S2E27 | TIMECOP (1994) | 2025-05-30 | Sam |  |
+| Assassins (1995) | 4K from Arrow or Kino | Announced (4K due Mar 2027) | Yes (Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Sam |  |
 | Miami Vice (2006) | 4K from Arrow | Announced (4K due Dec 2026) | No (Shout Factory, not Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Kurt |  |
 | Fantastic Planet (1973) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Kurt |  |
 | Steel Dawn (1987) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Sam |  |
 | Manhunter (1986) | 4K | Yes (4K, Nov 2026) | n/a (Vinegar Syndrome) | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Kurt |  |
-| Dog Day Afternoon (1975) | 4K from a boutique label | No | — | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Sam |  |
+| Dog Day Afternoon (1975) | 4K from a boutique label | Not yet (4K listed with no date) | No (Warner Bros.) | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Sam |  |
 | Knowing (2009) | 4K Arrow Video big box | No (Lionsgate 4K (2018) only) | — | S2E30 | DARK CITY (1998) | 2025-07-07 | Sam |  |
 | F1 (2025) | 4K | Yes (4K, Oct 2025) | n/a (Warner Bros.) | S2E30 | DARK CITY (1998) | 2025-07-07 | Kurt |  |
 | Teenage Mutant Ninja Turtles II: The Secret of the Ooze (1991) | 4K | Yes (4K, in the trilogy set, Dec 2025) | n/a (Arrow) | S2E31 | TOMMY BOY (1995) + BLACK SHEEP (1996) with Drew Hanks | 2025-07-17 | Drew Hanks (guest) |  |

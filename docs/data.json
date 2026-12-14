@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "rows": [
   {
    "repeat": false,
@@ -3780,8 +3780,8 @@
     }
    ],
    "fmt": "4K Arrow big box",
-   "status": "announced",
-   "detail": "4K due Dec 2026",
+   "status": "yes",
+   "detail": "4K, Dec 2026",
    "pub": "Toy Robot Video",
    "label": "no",
    "labelText": "No (Toy Robot Video, not Arrow)",
@@ -4606,8 +4606,8 @@
     }
    ],
    "fmt": "4K",
-   "status": "announced",
-   "detail": "4K due Dec 2026",
+   "status": "yes",
+   "detail": "4K, Dec 2026",
    "pub": "Magnolia Pictures",
    "label": "n/a",
    "labelText": "n/a (Magnolia Pictures)",
@@ -4833,13 +4833,15 @@
     }
    ],
    "fmt": "4K from Arrow or Kino",
-   "status": "no",
-   "detail": "",
-   "pub": null,
-   "label": "none",
-   "labelText": "",
-   "urls": [],
-   "released": null,
+   "status": "announced",
+   "detail": "4K due Mar 2027",
+   "pub": "Arrow",
+   "label": "yes",
+   "labelText": "Yes (Arrow)",
+   "urls": [
+    "https://www.blu-ray.com/movies/Assassins-4K-Blu-ray/426831/"
+   ],
+   "released": "2027-03-23",
    "notes": ""
   },
   {
@@ -5022,12 +5024,14 @@
     }
    ],
    "fmt": "4K from a boutique label",
-   "status": "no",
-   "detail": "",
-   "pub": null,
-   "label": "none",
-   "labelText": "",
-   "urls": [],
+   "status": "listed",
+   "detail": "4K",
+   "pub": "Warner Bros.",
+   "label": "no",
+   "labelText": "No (Warner Bros.)",
+   "urls": [
+    "https://www.blu-ray.com/movies/Dog-Day-Afternoon-4K-Blu-ray/426921/"
+   ],
    "released": null,
    "notes": ""
   },
