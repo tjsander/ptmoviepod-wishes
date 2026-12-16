@@ -2435,5 +2435,25 @@
    "poster": "/e7Jvsry47JJQruuezjU2X1Z6J77.jpg"
   }
  ],
- "Columbia Classics Collection, Volume 6": []
+ "Columbia Classics Collection, Volume 6": [],
+ "City of Angels (1998)": [
+  {
+   "q": "City of Angels",
+   "kind": "movie",
+   "id": 795,
+   "title": "City of Angels",
+   "year": "1998",
+   "poster": "/iuzxpUjHsbQJXV3kB9ZAdCimM60.jpg"
+  }
+ ],
+ "Kiss of the Dragon (2001)": [
+  {
+   "q": "Kiss of the Dragon",
+   "kind": "movie",
+   "id": 2140,
+   "title": "Kiss of the Dragon",
+   "year": "2001",
+   "poster": "/1ubtSyagwfNF9Bn9s2CKITRtx1d.jpg"
+  }
+ ]
 }

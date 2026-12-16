@@ -1621,6 +1621,13 @@
    "seen": "2026-12-14",
    "pub": "Warner Bros.",
    "iso": null
+  },
+  "https://www.blu-ray.com/movies/Dog-Day-Afternoon-4K-Blu-ray/426997/": {
+   "name": "Dog Day Afternoon 4K (1975)",
+   "uhd": true,
+   "seen": "2026-12-16",
+   "pub": "Warner Bros.",
+   "iso": null
   }
  },
  "Knowing (2009)": {
@@ -3353,5 +3360,44 @@
    "iso": null
   }
  },
- "Columbia Classics Collection, Volume 6": {}
+ "Columbia Classics Collection, Volume 6": {},
+ "City of Angels (1998)": {
+  "https://www.blu-ray.com/movies/City-of-Angels-Blu-ray/39346/": {
+   "name": "City of Angels (1998)",
+   "uhd": false,
+   "seen": "2026-12-16",
+   "pub": "Warner Bros.",
+   "iso": "2014-02-04"
+  },
+  "https://www.blu-ray.com/movies/The-Crow-City-of-Angels-and-The-Crow-Wicked-Prayer-Blu-ray/49028/": {
+   "name": "The Crow: City of Angels / The Crow: Wicked Prayer (1996-2005)",
+   "uhd": false,
+   "seen": "2026-12-16",
+   "pub": "Echo Bridge Entertainment",
+   "iso": "2012-09-11"
+  }
+ },
+ "Kiss of the Dragon (2001)": {
+  "https://www.blu-ray.com/movies/Kiss-of-the-Dragon-Blu-ray/40/": {
+   "name": "Kiss of the Dragon (2001)",
+   "uhd": false,
+   "seen": "2026-12-16",
+   "pub": "20th Century Fox",
+   "iso": "2006-11-14"
+  },
+  "https://www.blu-ray.com/movies/Kiss-of-the-Dragon-and-Bulletproof-Monk-Blu-ray/5676/": {
+   "name": "Kiss of the Dragon / Bulletproof Monk (2001-2003)",
+   "uhd": false,
+   "seen": "2026-12-16",
+   "pub": "20th Century Fox",
+   "iso": "2009-05-24"
+  },
+  "https://www.blu-ray.com/movies/Kiss-of-the-Dragon-Blu-ray/127022/": {
+   "name": "Kiss of the Dragon (2001)",
+   "uhd": false,
+   "seen": "2026-12-16",
+   "pub": "Starz / Anchor Bay",
+   "iso": "2015-05-05"
+  }
+ }
 }

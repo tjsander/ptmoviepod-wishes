@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "rows": [
   {
    "repeat": false,
@@ -2105,8 +2105,8 @@
     }
    ],
    "fmt": "4K, probably Kino",
-   "status": "announced",
-   "detail": "4K due Dec 2026",
+   "status": "yes",
+   "detail": "4K, Dec 2026",
    "pub": "Kino Lorber",
    "label": "yes",
    "labelText": "Yes (Kino Lorber)",
@@ -4872,8 +4872,8 @@
     }
    ],
    "fmt": "4K from Arrow",
-   "status": "announced",
-   "detail": "4K due Dec 2026",
+   "status": "yes",
+   "detail": "4K, Dec 2026",
    "pub": "Shout Factory",
    "label": "no",
    "labelText": "No (Shout Factory, not Arrow)",
@@ -8118,8 +8118,8 @@
     }
    ],
    "fmt": "4K from Kino Lorber",
-   "status": "announced",
-   "detail": "4K due Dec 2026",
+   "status": "yes",
+   "detail": "4K, Dec 2026",
    "pub": "Kino Lorber",
    "label": "yes",
    "labelText": "Yes (Kino Lorber)",
@@ -9434,6 +9434,80 @@
    "urls": [],
    "released": null,
    "notes": "The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode."
+  },
+  {
+   "repeat": false,
+   "ep": "S3E12",
+   "epn": 96,
+   "epTitle": "CON AIR",
+   "date": "2026-12-14",
+   "vid": "Qdaw8mV-fwg",
+   "t": 3237,
+   "who": "Kurt",
+   "guest": false,
+   "confirmed": false,
+   "movie": "City of Angels (1998)",
+   "segs": [
+    [
+     "City of Angels (1998)",
+     0
+    ]
+   ],
+   "films": [
+    {
+     "title": "City of Angels",
+     "year": "1998",
+     "kind": "movie",
+     "id": 795,
+     "poster": "/iuzxpUjHsbQJXV3kB9ZAdCimM60.jpg"
+    }
+   ],
+   "fmt": "4K from Shout",
+   "status": "no",
+   "detail": "",
+   "pub": null,
+   "label": "none",
+   "labelText": "",
+   "urls": [],
+   "released": null,
+   "notes": ""
+  },
+  {
+   "repeat": false,
+   "ep": "S3E12",
+   "epn": 96,
+   "epTitle": "CON AIR",
+   "date": "2026-12-14",
+   "vid": "Qdaw8mV-fwg",
+   "t": 3237,
+   "who": "Sam",
+   "guest": false,
+   "confirmed": false,
+   "movie": "Kiss of the Dragon (2001)",
+   "segs": [
+    [
+     "Kiss of the Dragon (2001)",
+     0
+    ]
+   ],
+   "films": [
+    {
+     "title": "Kiss of the Dragon",
+     "year": "2001",
+     "kind": "movie",
+     "id": 2140,
+     "poster": "/1ubtSyagwfNF9Bn9s2CKITRtx1d.jpg"
+    }
+   ],
+   "fmt": "4K from Kino Lorber",
+   "status": "no",
+   "detail": "",
+   "pub": null,
+   "label": "none",
+   "labelText": "",
+   "urls": [],
+   "released": null,
+   "notes": ""
   }
  ]
 }

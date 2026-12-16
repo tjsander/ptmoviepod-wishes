@@ -2,30 +2,31 @@
 
 ## Physical Therapy: A Movie Podcast — physical media wishes
 
-Release status checked 14 Dec 2026.
+Release status checked 16 Dec 2026.
 
 ## Leader board
 
 | | Kurt | Sam | Bobby | Kimberly | Guests |
 |---|---|---|---|---|---|
-| Wishes made | 98 | 93 | 18 | 11 | 16 |
+| Wishes made | 99 | 94 | 18 | 11 | 16 |
 | Repeat wishes 🔔 (shame, not counted) | 🙈 3 | 🤡 8 | 🙈 1 | 😇 0 | 😇 0 |
-| Came true (wished format released in the US) | 22 (22%) | 17 (18%) | 1 (6%) | 0 (0%) | 4 (25%) |
-| Announced with a release date | 3 | 1 | 0 | 0 | 0 |
+| Came true (wished format released in the US) | 24 (24%) | 17 (18%) | 1 (6%) | 0 (0%) | 4 (25%) |
+| Announced with a release date | 1 | 1 | 0 | 0 | 0 |
 | Listed with no date yet | 3 | 8 | 0 | 1 | 0 |
 | Partly came true | 1 | 2 | 0 | 0 | 0 |
-| Will come true (announced + listed + half for partly) | 6.5 | 10 | 0 | 1 | 0 |
+| Will come true (announced + listed + half for partly) | 4.5 | 10 | 0 | 1 | 0 |
 | Fastest wish granted | Them!, 54 days | Invaders from Mars, -1003 days | The Crying Game, 816 days | — | Teenage Mutant Ninja Turtles II: The Secret of the Ooze, 152 days |
-| Longest wait for a granted wish | Mars Attacks!, 802 days | Day of the Dead, 824 days | The Crying Game, 816 days | — | Visitor Q, 554 days |
-| Average wait for a granted wish | 362 days | 214 days | 816 days | — | 374 days |
+| Longest wait for a granted wish | The River Wild, 885 days | Day of the Dead, 824 days | The Crying Game, 816 days | — | Visitor Q, 554 days |
+| Average wait for a granted wish | 392 days | 214 days | 816 days | — | 374 days |
 | Granted (came true + will come true) | 🥇 28.5 (29%) | 🥈 27 (29%) | 1 (6%) | 1 (9%) | 🥉 4 (25%) |
 
 - **Kimberly:** no wish granted yet. The closest is Spartacus, which Blu-ray.com lists from Criterion with no date.
 - **Guests:** 6 guests made 16 wishes between them. Drew Hanks made the most (6) and has had 3 granted: Night of the Juggler and Visitor Q and Teenage Mutant Ninja Turtles II: The Secret of the Ooze.
 - **Most-wished film:** Django Unchained, wished three times by Sam and still not on 4K.
-- **Everyone:** 44 of 236 wishes have come true, counting guests.
+- **Everyone:** 46 of 238 wishes have come true, counting guests.
 - **Repeat wishes:** wishing for something already wished for on the show earns a Repeat 🔔 tag and no credit in these numbers. 12 so far.
 - **Counting:** repeat wishes are left out of every number above. Waits run from the episode date to the US release date.
+- **Unconfirmed:** 2 recent wishes were transcribed automatically and are waiting for a human check of who made them.
 
 | Movie | Format wished for | Format came true? | Wished-for publisher? | Ep. | Episode | Date | Wished by | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -84,7 +85,7 @@ Release status checked 14 Dec 2026.
 | Hard Rain (1998) | 4K, probably Kino Lorber | No | — | S1E18 | Shame Pile Picks - Action | 2024-06-28 | Kurt |  |
 | Lethal Weapon (first film or the collection) | 4K | Yes (4K (first film), Jun 2025) | n/a (Warner Bros.) | S1E19 | ERASER + COLLATERAL DAMAGE | 2024-07-06 | Sam |  |
 | Proof of Life (2000) | Blu-ray or 4K | No | — | S1E19 | ERASER + COLLATERAL DAMAGE | 2024-07-06 | Kurt |  |
-| The River Wild (1994) | 4K, probably Kino | Announced (4K due Dec 2026) | Yes (Kino Lorber) | S1E20 | CHINATOWN | 2024-07-13 | Kurt |  |
+| The River Wild (1994) | 4K, probably Kino | Yes (4K, Dec 2026) | Yes (Kino Lorber) | S1E20 | CHINATOWN | 2024-07-13 | Kurt |  |
 | The Assassination of Jesse James by the Coward Robert Ford (2007) | 4K | No | — | S1E20 | CHINATOWN | 2024-07-13 | Sam |  |
 | Le Boucher (1970) | Criterion Blu-ray | No | — | S1E20 | CHINATOWN | 2024-07-13 | Bobby |  |
 | Dante's Peak (1997) | Not captured (chant garbled) | Yes (4K, Jan 2026) | n/a (Kino Lorber) | S1E21 | TWISTER + Summer Favorites | 2024-07-19 | Sam |  |
@@ -153,7 +154,7 @@ Release status checked 14 Dec 2026.
 | The 13th Warrior (1999) | 4K from Arrow Video | No | — | S2E25 | CONSTANTINE (2005) | 2025-05-23 | Sam |  |
 | A24 back catalog (e.g. Lady Bird, Moonlight, Hereditary) | 4K from A24 | No | — | S2E25 | CONSTANTINE (2005) | 2025-05-23 | Kurt |  |
 | Assassins (1995) | 4K from Arrow or Kino | Announced (4K due Mar 2027) | Yes (Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Sam |  |
-| Miami Vice (2006) | 4K from Arrow | Announced (4K due Dec 2026) | No (Shout Factory, not Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Kurt |  |
+| Miami Vice (2006) | 4K from Arrow | Yes (4K, Dec 2026) | No (Shout Factory, not Arrow) | S2E27 | TIMECOP (1994) | 2025-05-30 | Kurt |  |
 | Fantastic Planet (1973) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Kurt |  |
 | Steel Dawn (1987) | 4K | No | — | S2E28 | THE CELL (2000) | 2025-06-16 | Sam |  |
 | Manhunter (1986) | 4K | Yes (4K, Nov 2026) | n/a (Vinegar Syndrome) | S2E29 | ROAD HOUSE (1989) | 2025-06-30 | Kurt |  |
@@ -265,6 +266,8 @@ Release status checked 14 Dec 2026.
 | Nick of Time (1995) | 4K, probably Kino | No | — | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Kurt |  |
 | The Killer (2023) | 4K | Yes (4K, Nov 2024) | n/a (Lionsgate) | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Sam |  |
 | Columbia Classics Collection, Volume 6 | 4K box set from Sony | No | — | S3E11 | TEQUILA SUNRISE | 2026-11-30 | Kurt | The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode. |
+| City of Angels (1998) | 4K from Shout | No | — | S3E12 | CON AIR | 2026-12-14 | Kurt (unconfirmed) |  |
+| Kiss of the Dragon (2001) | 4K from Kino Lorber | No | — | S3E12 | CON AIR | 2026-12-14 | Sam (unconfirmed) |  |
 
 ## Repeat wishes 🔔
 
@@ -278,7 +281,7 @@ Shame! Each of these had already been wished for on the show.
 | Manhunter (1986) | Sam | S2E41 | 2025-10-19 | 4K | Kurt, S2E29 (2025-06-30) | 4K | Yes (4K, Nov 2026) |
 | Django Unchained (2012) | Sam | S2E50 | 2026-01-16 | 4K | Sam, S1E06 (2024-04-05) | 4K | No |
 | Volcano (1997) | Sam | S2E55 | 2026-02-24 | 4K from Kino Lorber | Kurt, S1E21 (2024-07-19) | 4K | No |
-| The River Wild (1994) | Kurt | S2E56 | 2026-03-11 | 4K from Kino Lorber | Kurt, S1E20 (2024-07-13) | 4K, probably Kino | Announced (4K due Dec 2026) |
+| The River Wild (1994) | Kurt | S2E56 | 2026-03-11 | 4K from Kino Lorber | Kurt, S1E20 (2024-07-13) | 4K, probably Kino | Yes (4K, Dec 2026) |
 | Executive Decision (1996) | Sam | S2E60 | 2026-05-05 | 4K from Kino | Sam, S2E10 (2024-12-14) | 4K from Arrow Video | No |
 | Grindhouse (2007) | Kurt | S3E04 | 2026-08-17 | Arrow big box | Kurt, S2E18 (2025-02-24) | 4K | No |
 | Little Children (2006) | Sam | S3E05 | 2026-08-31 | 4K | Bobby, S1E04 (2024-03-22) | Blu-ray | No |

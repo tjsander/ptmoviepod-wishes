@@ -2542,5 +2542,25 @@
    "The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode."
   ],
   "confirmed": true
+ },
+ {
+  "ep": 96,
+  "movie": "City of Angels (1998)",
+  "fmt": "4K from Shout",
+  "who": "Kurt",
+  "guest": false,
+  "repeat": false,
+  "notes": [],
+  "confirmed": false
+ },
+ {
+  "ep": 96,
+  "movie": "Kiss of the Dragon (2001)",
+  "fmt": "4K from Kino Lorber",
+  "who": "Sam",
+  "guest": false,
+  "repeat": false,
+  "notes": [],
+  "confirmed": false
  }
 ]
