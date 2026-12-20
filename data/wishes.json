@@ -2551,7 +2551,7 @@
   "guest": false,
   "repeat": false,
   "notes": [],
-  "confirmed": false
+  "confirmed": true
  },
  {
   "ep": 96,
@@ -2561,6 +2561,6 @@
   "guest": false,
   "repeat": false,
   "notes": [],
-  "confirmed": false
+  "confirmed": true
  }
 ]

@@ -26,7 +26,6 @@ Release status checked 16 Dec 2026.
 - **Everyone:** 46 of 238 wishes have come true, counting guests.
 - **Repeat wishes:** wishing for something already wished for on the show earns a Repeat 🔔 tag and no credit in these numbers. 12 so far.
 - **Counting:** repeat wishes are left out of every number above. Waits run from the episode date to the US release date.
-- **Unconfirmed:** 2 recent wishes were transcribed automatically and are waiting for a human check of who made them.
 
 | Movie | Format wished for | Format came true? | Wished-for publisher? | Ep. | Episode | Date | Wished by | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -266,8 +265,8 @@ Release status checked 16 Dec 2026.
 | Nick of Time (1995) | 4K, probably Kino | No | — | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Kurt |  |
 | The Killer (2023) | 4K | Yes (4K, Nov 2024) | n/a (Lionsgate) | S3E10 | THE SOCIAL NETWORK w/ Kelcey Ayer | 2026-11-16 | Sam |  |
 | Columbia Classics Collection, Volume 6 | 4K box set from Sony | No | — | S3E11 | TEQUILA SUNRISE | 2026-11-30 | Kurt | The wish is for a six-film box set with no specific titles named, and it was discussed on an earlier Super Wish episode. |
-| City of Angels (1998) | 4K from Shout | No | — | S3E12 | CON AIR | 2026-12-14 | Kurt (unconfirmed) |  |
-| Kiss of the Dragon (2001) | 4K from Kino Lorber | No | — | S3E12 | CON AIR | 2026-12-14 | Sam (unconfirmed) |  |
+| City of Angels (1998) | 4K from Shout | No | — | S3E12 | CON AIR | 2026-12-14 | Kurt |  |
+| Kiss of the Dragon (2001) | 4K from Kino Lorber | No | — | S3E12 | CON AIR | 2026-12-14 | Sam |  |
 
 ## Repeat wishes 🔔
 

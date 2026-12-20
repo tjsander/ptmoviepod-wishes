@@ -9445,7 +9445,7 @@
    "t": 3237,
    "who": "Kurt",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "City of Angels (1998)",
    "segs": [
     [
@@ -9482,7 +9482,7 @@
    "t": 3237,
    "who": "Sam",
    "guest": false,
-   "confirmed": false,
+   "confirmed": true,
    "movie": "Kiss of the Dragon (2001)",
    "segs": [
     [
