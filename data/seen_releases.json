@@ -1376,6 +1376,34 @@
    "name": "Austin Powers: The Spy Who Shagged Me (1999)",
    "uhd": false,
    "seen": "2026-10-13"
+  },
+  "https://www.blu-ray.com/movies/Austin-Powers-Trilogy-4K-Blu-ray/427504/": {
+   "name": "Austin Powers Trilogy 4K (1997-2002)",
+   "uhd": true,
+   "seen": "2026-12-23",
+   "pub": "Warner Bros.",
+   "iso": null
+  },
+  "https://www.blu-ray.com/movies/Austin-Powers-in-Goldmember-4K-Blu-ray/427505/": {
+   "name": "Austin Powers in Goldmember 4K (2002)",
+   "uhd": true,
+   "seen": "2026-12-23",
+   "pub": "Warner Bros.",
+   "iso": null
+  },
+  "https://www.blu-ray.com/movies/Austin-Powers-The-Spy-Who-Shagged-Me-4K-Blu-ray/427506/": {
+   "name": "Austin Powers: The Spy Who Shagged Me 4K (1999)",
+   "uhd": true,
+   "seen": "2026-12-23",
+   "pub": "Warner Bros.",
+   "iso": null
+  },
+  "https://www.blu-ray.com/movies/Austin-Powers-International-Man-of-Mystery-4K-Blu-ray/427507/": {
+   "name": "Austin Powers: International Man of Mystery 4K (1997)",
+   "uhd": true,
+   "seen": "2026-12-23",
+   "pub": "Warner Bros.",
+   "iso": null
   }
  },
  "The 13th Warrior (1999)": {

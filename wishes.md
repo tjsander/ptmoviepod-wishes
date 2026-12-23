@@ -2,7 +2,7 @@
 
 ## Physical Therapy: A Movie Podcast — physical media wishes
 
-Release status checked 16 Dec 2026.
+Release status checked 23 Dec 2026.
 
 ## Leader board
 
